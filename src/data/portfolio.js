@@ -75,6 +75,36 @@ export const experiences = [
 
 export const projects = [
   {
+    title: "Company Lens",
+    type: "Product research and company intelligence tool",
+    repository: "https://github.com/Merchant6/compnay_lens",
+    tech: ["React", "TypeScript", "APIs", "Tailwind CSS"],
+    description:
+      "A company research tool focused on presenting structured business and employer information through a clean, searchable product interface.",
+    highlights: [
+      "Company-focused search and discovery workflows",
+      "Structured data presentation",
+      "Reusable React interface components",
+      "Responsive product-style layout",
+      "Clear separation between data and UI concerns",
+    ],
+  },
+  {
+    title: "SwooleKV",
+    type: "Swoole-based key-value storage project",
+    repository: "https://github.com/Merchant6/openKV",
+    tech: ["PHP", "Swoole", "TCP Server", "In-memory Storage"],
+    description:
+      "A lightweight key-value storage project built with Swoole to explore long-running PHP processes, networked storage commands, and simple high-throughput server behavior.",
+    highlights: [
+      "Long-running Swoole server process",
+      "Key-value command handling",
+      "In-memory storage model",
+      "Network-oriented backend design",
+      "Runtime and concurrency exploration in PHP",
+    ],
+  },
+  {
     title: "HakBounty / Bug Bounty Platform",
     type: "Production platform / security workflow system",
     tech: ["Laravel", "PHP", "MySQL", "Redis", "React", "Docker"],
