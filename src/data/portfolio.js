@@ -76,6 +76,7 @@ export const experiences = [
 export const projects = [
   {
     title: "Company Lens",
+    slug: "company-lens",
     type: "Product research and company intelligence tool",
     repository: "https://github.com/Merchant6/compnay_lens",
     tech: ["React", "TypeScript", "APIs", "Tailwind CSS"],
@@ -88,9 +89,26 @@ export const projects = [
       "Responsive product-style layout",
       "Clear separation between data and UI concerns",
     ],
+    caseStudy: {
+      problem:
+        "Company Lens needed to turn scattered company and employer information into a structured research workflow that could be scanned quickly.",
+      architecture: [
+        "Search-first React interface backed by API-driven data retrieval",
+        "Reusable presentation components for company metadata, signals, and detail views",
+        "Typed data boundaries so API responses and UI rendering stayed predictable",
+      ],
+      decisions: [
+        "Kept company data separate from interface components to make the product easier to extend.",
+        "Used TypeScript to make API-shaped data safer to consume across multiple UI states.",
+        "Prioritized clear information hierarchy over visual complexity because the main workflow is research and comparison.",
+      ],
+      learnings:
+        "This project demonstrates how I structure product-facing interfaces around data contracts, reusable components, and readable search workflows.",
+    },
   },
   {
     title: "SwooleKV",
+    slug: "swoole-kv",
     type: "Swoole-based key-value storage project",
     repository: "https://github.com/Merchant6/openKV",
     tech: ["PHP", "Swoole", "TCP Server", "In-memory Storage"],
@@ -103,9 +121,26 @@ export const projects = [
       "Network-oriented backend design",
       "Runtime and concurrency exploration in PHP",
     ],
+    caseStudy: {
+      problem:
+        "SwooleKV explores how PHP behaves as a long-running network service instead of a traditional request-per-process web runtime.",
+      architecture: [
+        "Swoole TCP server accepts client connections and parses storage commands",
+        "In-memory storage layer handles read/write operations during the server lifetime",
+        "Command handlers separate protocol parsing from storage behavior",
+      ],
+      decisions: [
+        "Used Swoole to work directly with a persistent PHP process and network server lifecycle.",
+        "Kept storage in memory to focus the project on protocol design, command handling, and runtime behavior.",
+        "Modeled the server around simple commands so the behavior stayed easy to test and reason about.",
+      ],
+      learnings:
+        "This project shows comfort with backend runtime behavior, socket-style services, and long-running PHP process design.",
+    },
   },
   {
     title: "HakBounty / Bug Bounty Platform",
+    slug: "hakbounty-bug-bounty-platform",
     type: "Production platform / security workflow system",
     tech: ["Laravel", "PHP", "MySQL", "Redis", "React", "Docker"],
     description:
@@ -117,9 +152,26 @@ export const projects = [
       "Audit logging and rate limiting",
       "React-integrated product workflows",
     ],
+    caseStudy: {
+      problem:
+        "The platform needed to support vulnerability submissions, triage, responsible disclosure workflows, customer programs, and secure access controls.",
+      architecture: [
+        "Laravel APIs coordinate vulnerability intake, evidence handling, status transitions, and activity timelines",
+        "MySQL stores core workflow data while Redis-backed queues process notifications, enrichment, analytics sync, and file jobs",
+        "RBAC, policies, request validation, rate limiting, and audit logs protect permission-scoped actions",
+      ],
+      decisions: [
+        "Used explicit service boundaries for workflow actions so report state changes stayed maintainable.",
+        "Moved slow or side-effect-heavy work into queues to keep user-facing API requests responsive.",
+        "Applied permission checks and audit logging close to sensitive workflow operations because the domain is security-focused.",
+      ],
+      learnings:
+        "This case study is the clearest example of my production backend experience: secure APIs, workflow design, background processing, and operational reliability.",
+    },
   },
   {
     title: "Automated Cryptocurrency Trading Platform",
+    slug: "automated-cryptocurrency-trading-platform",
     type: "Event-driven trading system",
     repository: "https://github.com/Merchant6/trading-bot",
     tech: ["PHP", "ReactPHP", "React.js", "REST APIs", "Exchange APIs"],
@@ -132,9 +184,26 @@ export const projects = [
       "Exchange API integration",
       "Wallet, balance, and transaction-adjacent workflows",
     ],
+    caseStudy: {
+      problem:
+        "The trading system needed to ingest market data, evaluate signals, interact with exchange APIs, and manage trade lifecycle behavior without blocking on network calls.",
+      architecture: [
+        "ReactPHP event loop coordinates market polling, signal processing, and exchange API calls",
+        "Strategy and execution components separate trading decisions from order placement behavior",
+        "Wallet, balance, and transaction-adjacent workflows keep external exchange state visible to the application",
+      ],
+      decisions: [
+        "Used ReactPHP to model the backend around non-blocking I/O and event-driven workflows.",
+        "Kept strategy logic modular so execution behavior could evolve without rewriting ingestion code.",
+        "Treated exchange APIs as unreliable external systems, requiring explicit handling for authentication, errors, and response contracts.",
+      ],
+      learnings:
+        "This project demonstrates event-driven backend design, third-party API integration, and practical thinking around stateful external workflows.",
+    },
   },
   {
     title: "Nuclear ORM",
+    slug: "nuclear-orm",
     type: "Backend architecture project",
     repository: "https://github.com/Merchant6/nuclear-orm",
     tech: ["PHP", "SQL"],
@@ -147,9 +216,26 @@ export const projects = [
       "Database abstraction design",
       "Testable internal structure",
     ],
+    caseStudy: {
+      problem:
+        "Nuclear ORM was built to understand the internal design tradeoffs behind active-record style persistence and fluent query builders.",
+      architecture: [
+        "Model layer maps application objects to database-backed persistence behavior",
+        "Chainable query builder composes SQL operations through a fluent interface",
+        "Lifecycle hooks provide extension points around create, update, delete, and retrieval flows",
+      ],
+      decisions: [
+        "Focused on predictable SQL generation instead of broad framework-level features.",
+        "Used a fluent API because it mirrors how developers naturally compose database queries.",
+        "Kept internals testable so behavior could be verified without depending on a large application.",
+      ],
+      learnings:
+        "This project shows that I understand database abstractions below the framework surface, including query composition and persistence lifecycle design.",
+    },
   },
   {
     title: "Swoole Mini Framework",
+    slug: "swoole-mini-framework",
     type: "Runtime and framework exploration",
     repository: "https://github.com/Merchant6/swoole-mini-framework",
     tech: ["PHP", "Swoole", "MySQL"],
@@ -162,6 +248,22 @@ export const projects = [
       "Environment-based configuration",
       "PDO MySQL connectivity",
     ],
+    caseStudy: {
+      problem:
+        "The mini framework explores what changes when PHP applications run inside a persistent Swoole HTTP server instead of a traditional stateless request lifecycle.",
+      architecture: [
+        "Swoole HTTP server bootstraps the application and handles incoming requests",
+        "Coroutine-based request handling supports concurrent work inside the long-running process",
+        "Environment configuration and PDO connectivity provide basic framework infrastructure",
+      ],
+      decisions: [
+        "Built the framework lightly to focus on bootstrapping, runtime lifecycle, configuration, and database access.",
+        "Used Swoole coroutines to explore concurrent request behavior in PHP.",
+        "Kept the scope smaller than Laravel or Symfony so the core mechanics stayed visible.",
+      ],
+      learnings:
+        "This project demonstrates framework-level thinking, long-running runtime awareness, and backend infrastructure fundamentals.",
+    },
   },
 ];
 

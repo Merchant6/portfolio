@@ -1,5 +1,7 @@
 import {
+  ArrowLeft,
   ArrowUpRight,
+  BookOpen,
   Database,
   Github,
   Linkedin,
@@ -11,25 +13,51 @@ import {
   X,
 } from "lucide-react";
 import React from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { experiences, navItems, principles, profile, projects, skillGroups } from "./data/portfolio";
 
 function App() {
+  const [activeCaseStudySlug, setActiveCaseStudySlug] = useState(() => getCaseStudySlug());
+  const activeCaseStudy = projects.find((project) => project.slug === activeCaseStudySlug);
+
+  useEffect(() => {
+    const handleHashChange = () => setActiveCaseStudySlug(getCaseStudySlug());
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
   return (
     <div className="min-h-screen bg-ink text-slate-100">
       <Header />
       <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Principles />
-        <Contact />
+        {activeCaseStudy ? (
+          <CaseStudy project={activeCaseStudy} />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Skills />
+            <Experience />
+            <Projects />
+            <Principles />
+            <Contact />
+          </>
+        )}
       </main>
       <Footer />
     </div>
   );
+}
+
+function getCaseStudySlug() {
+  if (typeof window === "undefined") {
+    return "";
+  }
+
+  return window.location.hash.startsWith("#case-study/")
+    ? window.location.hash.replace("#case-study/", "")
+    : "";
 }
 
 function Header() {
@@ -224,10 +252,107 @@ function Projects() {
                 </li>
               ))}
             </ul>
+            <div className="mt-auto pt-6">
+              <a
+                href={`#case-study/${project.slug}`}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-ink transition hover:bg-sky-300 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-ink"
+                aria-label={`Read ${project.title} technical case study`}
+              >
+                <BookOpen size={16} aria-hidden="true" />
+                <span>Read Case Study</span>
+              </a>
+            </div>
           </article>
         ))}
       </div>
     </Section>
+  );
+}
+
+function CaseStudy({ project }) {
+  return (
+    <article className="px-5 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto max-w-5xl">
+        <a
+          href="#projects"
+          className="inline-flex min-h-10 items-center gap-2 rounded-md border border-white/12 px-3 py-2 text-sm font-semibold text-slate-200 transition hover:border-accent/45 hover:bg-white/[0.04] focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-ink"
+        >
+          <ArrowLeft size={16} aria-hidden="true" />
+          <span>Back to Projects</span>
+        </a>
+
+        <div className="mt-10 border-b border-white/10 pb-8">
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-accent">Technical Case Study</p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight text-white sm:text-5xl">{project.title}</h1>
+          <p className="mt-5 max-w-3xl text-base leading-8 text-slate-300 sm:text-lg">{project.description}</p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.tech.map((item) => (
+              <span key={item} className="rounded-md bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-300">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-5 py-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <CaseStudyPanel title="Problem">
+            <p className="text-sm leading-7 text-slate-300">{project.caseStudy.problem}</p>
+          </CaseStudyPanel>
+
+          <CaseStudyPanel title="Architecture">
+            <ul className="grid gap-3 text-sm leading-7 text-slate-300">
+              {project.caseStudy.architecture.map((item) => (
+                <CaseStudyBullet key={item}>{item}</CaseStudyBullet>
+              ))}
+            </ul>
+          </CaseStudyPanel>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-2">
+          <CaseStudyPanel title="Key Technical Decisions">
+            <ul className="grid gap-3 text-sm leading-7 text-slate-300">
+              {project.caseStudy.decisions.map((item) => (
+                <CaseStudyBullet key={item}>{item}</CaseStudyBullet>
+              ))}
+            </ul>
+          </CaseStudyPanel>
+
+          <CaseStudyPanel title="What It Shows">
+            <p className="text-sm leading-7 text-slate-300">{project.caseStudy.learnings}</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {project.repository && (
+                <IconLink href={project.repository} label="Repository" icon={<Github size={17} />} />
+              )}
+              <a
+                href="#projects"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-white/12 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-accent/45 hover:bg-white/[0.04] focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-ink"
+              >
+                <ArrowLeft size={16} aria-hidden="true" />
+                <span>All Projects</span>
+              </a>
+            </div>
+          </CaseStudyPanel>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function CaseStudyPanel({ title, children }) {
+  return (
+    <section className="rounded-lg border border-white/10 bg-panel/60 p-5 sm:p-6">
+      <h2 className="text-lg font-semibold text-white">{title}</h2>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+function CaseStudyBullet({ children }) {
+  return (
+    <li className="flex gap-3">
+      <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+      <span>{children}</span>
+    </li>
   );
 }
 
